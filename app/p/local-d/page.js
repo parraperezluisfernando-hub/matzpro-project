@@ -1,21 +1,39 @@
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'SE RENTA — Local Comercial D | Matzpro',
-  description: 'Local comercial de 120 m² sobre Blvd. López Mateos Oriente, Celaya, Guanajuato. Renta $65,981/mes + IVA. Contacto directo por WhatsApp.',
+  title: 'SE RENTA \u2014 Local Comercial D | Matzpro',
+  description: 'Local comercial de 120 m\u00B2 sobre Blvd. L\u00F3pez Mateos Oriente, Celaya, Guanajuato. Renta $65,981/mes + IVA.',
+  openGraph: {
+    title: 'SE RENTA \u2014 Local Comercial 120 m\u00B2',
+    description: '$65,981/mes + IVA \u2022 Blvd. L\u00F3pez Mateos, Celaya \u2022 Planta baja \u2022 3 cajones',
+    url: 'https://matzpro.com/p/local-d',
+    siteName: 'Matzpro',
+    locale: 'es_MX',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'SE RENTA \u2014 Local Comercial 120 m\u00B2',
+    description: '$65,981/mes + IVA \u2022 Blvd. L\u00F3pez Mateos, Celaya',
+  },
+  other: {
+    'og:price:amount': '65981',
+    'og:price:currency': 'MXN',
+  },
 };
 
 export default function LocalDPage() {
   const property = {
     title: 'Local Comercial D',
     badge: 'SE RENTA',
-    address: 'Blvd. Adolfo López Mateos Ote., Celaya Centro, Gto.',
+    address: 'Blvd. Adolfo L\u00F3pez Mateos Ote., Celaya Centro, Gto.',
     price: '$65,981',
     priceNote: '/mes + IVA',
     size: '120',
+    sizeUnit: 'm\u00B2',
     features: ['Planta baja', '3 cajones', 'Sobre boulevard', 'Zona Mercado Hidalgo', 'Alto flujo vehicular', 'Ideal para franquicias'],
     phone: '4613534260',
-    whatsappMsg: 'Hola, me interesa el Local Comercial D sobre Blvd. López Mateos en Celaya. Vi la info en matzpro.com',
+    whatsappMsg: 'Hola, me interesa el Local Comercial D sobre Blvd. L\u00F3pez Mateos en Celaya. Vi la info en matzpro.com',
     emoji: '\uD83C\uDFE2',
     photos: ['\uD83C\uDFE2', '\uD83D\uDED2', '\uD83C\uDFEA', '\uD83D\uDE97', '\uD83C\uDFD9\uFE0F', '\uD83D\uDCCD'],
   };
@@ -44,6 +62,7 @@ export default function LocalDPage() {
         top: 0,
         background: 'rgba(8,8,15,0.9)',
         backdropFilter: 'blur(20px)',
+        WebkitBackdropFilter: 'blur(20px)',
         zIndex: 50,
       }}>
         <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: 8, textDecoration: 'none' }}>
@@ -135,7 +154,7 @@ export default function LocalDPage() {
             gap: 6,
             marginBottom: 20,
           }}>
-            \uD83D\uDCCD {property.address}
+            📍 {property.address}
           </p>
         </div>
 
@@ -167,7 +186,7 @@ export default function LocalDPage() {
             padding: '10px 18px',
           }}>
             <div style={{ fontSize: 26, fontWeight: 800, color: '#F8F8FA' }}>{property.size}</div>
-            <div style={{ fontSize: 11, color: '#7A7A8E' }}>m\u00B2</div>
+            <div style={{ fontSize: 11, color: '#7A7A8E' }}>{property.sizeUnit}</div>
           </div>
         </div>
 
@@ -204,7 +223,7 @@ export default function LocalDPage() {
           animation: 'fadeUp 0.4s ease 0.3s both',
         }}>
           <div style={{ textAlign: 'center' }}>
-            <div style={{ fontSize: 36, marginBottom: 8 }}>\uD83D\uDDFA\uFE0F</div>
+            <div style={{ fontSize: 36, marginBottom: 8 }}>🗺️</div>
             <div style={{ fontSize: 13, color: '#7A7A8E' }}>Blvd. L\u00F3pez Mateos Ote.</div>
             <div style={{ fontSize: 12, color: '#7A7A8E' }}>Zona Mercado Hidalgo, Celaya</div>
           </div>
@@ -217,7 +236,7 @@ export default function LocalDPage() {
         }}>
           <h2 style={{ fontSize: 16, fontWeight: 600, marginBottom: 8 }}>Acerca del local</h2>
           <p style={{ fontSize: 14, color: '#7A7A8E', lineHeight: 1.6 }}>
-            Local comercial en planta baja sobre el Blvd. Adolfo L&oacute;pez Mateos Oriente, una de las vialidades con mayor flujo vehicular y peatonal de Celaya. Ubicado en la zona del Mercado Hidalgo, ideal para franquicias, comercio y servicios. Cuenta con 3 cajones de estacionamiento propios y excelente visibilidad desde el boulevard.
+            Local comercial en planta baja sobre el Blvd. Adolfo L\u00F3pez Mateos Oriente, una de las vialidades con mayor flujo vehicular y peatonal de Celaya. Ubicado en la zona del Mercado Hidalgo, ideal para franquicias, comercio y servicios. Cuenta con 3 cajones de estacionamiento propios y excelente visibilidad desde el boulevard.
           </p>
         </div>
 
@@ -250,6 +269,7 @@ export default function LocalDPage() {
         right: 0,
         background: 'rgba(8,8,15,0.95)',
         backdropFilter: 'blur(20px)',
+        WebkitBackdropFilter: 'blur(20px)',
         borderTop: '1px solid rgba(255,255,255,0.06)',
         padding: '12px 20px',
         display: 'flex',
@@ -276,7 +296,7 @@ export default function LocalDPage() {
             display: 'block',
           }}
         >
-          \uD83D\uDCAC WhatsApp
+          💬 WhatsApp
         </a>
         <a
           href={`tel:+52${property.phone}`}
@@ -293,7 +313,7 @@ export default function LocalDPage() {
             justifyContent: 'center',
           }}
         >
-          \uD83D\uDCDE
+          📞
         </a>
       </div>
     </main>
